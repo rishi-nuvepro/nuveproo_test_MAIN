@@ -1,0 +1,52 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        { "name": "id", "type": "Long" },
+        { "name": "name", "type": "String" },
+        { "name": "email", "type": "String" },
+        { "name": "age", "type": "Integer" }
+      ]
+    }
+  ],
+  "api_endpoints": [
+    {
+      "path": "/api/students",
+      "method": "POST",
+      "payload": {
+        "name": "String",
+        "email": "String",
+        "age": "Integer"
+      }
+    },
+    {
+      "path": "/api/students",
+      "method": "GET"
+    },
+    {
+      "path": "/api/students/{id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/students/{id}",
+      "method": "PUT",
+      "payload": {
+        "name": "String",
+        "email": "String",
+        "age": "Integer"
+      }
+    },
+    {
+      "path": "/api/students/{id}",
+      "method": "DELETE"
+    }
+  ],
+  "business_rules": [
+    "Student name is mandatory and must not be blank.",
+    "Student email is mandatory, must be valid format, and unique.",
+    "Student age is mandatory, must be an integer between 5 and 100.",
+    "Cannot create or update a student with duplicate email.",
+    "Cannot get, update, or delete a student that does not exist (should return 404)."
+  ]
+}
